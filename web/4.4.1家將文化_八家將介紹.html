@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>諸羅神將・嘉義家將文化數位圖鑑 - 國立嘉義大學 數位跨域「嘉義巡禮」再現諸羅人文風華</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/discoverchiayi/discoveringchiayi/refs/heads/main/%E5%9C%96%E7%89%87/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Inter & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0e0d10',
+              surface: '#151418',
+              surfaceCard: '#1a181d',
+              border: 'rgba(230, 162, 60, 0.22)',
+              gold: '#e6a23c',
+              goldLight: '#f5c869',
+              goldDim: '#99732b',
+              crimson: '#bc2424',
+              vermilion: '#e74c3c',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['Cinzel', '"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ================= 全局框架樣式 (頁首與頁尾) ================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      background-color: #0e0d10;
+      color: #e7e5e4;
+      line-height: 1.8;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+
+    /* 通用容器 */
+    .site-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* 頂部全站導覽列 Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      z-index: 99999 !important;
+      color: #333;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      position: relative;
+    }
+    .logo img {
+      height: 70px;
+      width: auto;
+      transition: height 0.3s ease;
+    }
+
+    /* 一級導覽列選單 */
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+      height: 100%;
+    }
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .nav-link {
+      font-size: 16px;
+      color: #333;
+      font-weight: 500;
+      padding: 20px 0;
+      transition: color 0.2s;
+    }
+    .nav-item:hover .nav-link,
+    .nav-link.active {
+      color: #e06d27;
+      font-weight: bold;
+    }
+
+    /* 第一層下拉選單 */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ffffff;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      padding: 10px 0;
+      display: none;
+      flex-direction: column;
+      z-index: 100000 !important;
+      white-space: nowrap;
+      min-width: 140px;
+    }
+    .nav-item:hover .dropdown-menu {
+      display: flex;
+    }
+    .dropdown-item {
+      position: relative;
+      padding: 10px 24px;
+      font-size: 15px;
+      color: #4b6b94;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      width: 100%;
+      transition: background-color 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .dropdown-item:hover {
+      color: #e06d27 !important;
+      background-color: #fcf8ee;
+    }
+
+    /* 第二層下拉選單 */
+    .submenu {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      background-color: #ffffff;
+      box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      padding: 8px 0;
+      display: none;
+      flex-direction: column;
+      min-width: 100px;
+      z-index: 100001 !important;
+    }
+    .submenu a {
+      padding: 6px 20px;
+      font-size: 14px;
+      color: #555;
+      display: block;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .submenu a:hover {
+      color: #e06d27;
+      background-color: #fcf8ee;
+    }
+    .has-submenu:hover .submenu {
+      display: flex;
+    }
+
+    /* 手機版漢堡按鈕 */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: #333;
+      transition: all 0.3s;
+    }
+
+    /* 頁尾 Footer */
+    footer.site-footer {
+      background-color: #333333;
+      color: #ffffff;
+      padding: 40px 0;
+      font-size: 14px;
+    }
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+    .footer-info p {
+      margin-bottom: 6px;
+      color: #ccc;
+    }
+    .footer-info h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    @media (max-width: 868px) {
+      .site-container, .nav-container {
+        padding: 0 24px;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      .nav-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        gap: 0;
+        height: auto;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+        display: none;
+        padding: 10px 0;
+      }
+      .nav-menu.show {
+        display: flex;
+      }
+      .nav-item {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+      }
+      .nav-link {
+        width: 100%;
+        padding: 12px 25px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .dropdown-menu {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        width: 100%;
+        background-color: #fafafa;
+        padding: 0;
+        display: none;
+      }
+      .nav-item:hover .dropdown-menu {
+        display: flex;
+      }
+      .dropdown-item {
+        padding: 10px 35px;
+      }
+      .submenu {
+        position: static;
+        box-shadow: none;
+        background-color: #f0f0f0;
+        display: none;
+      }
+      .has-submenu:hover .submenu {
+        display: flex;
+      }
+      .submenu a {
+        padding-left: 50px;
+      }
+      .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ================= 諸羅神將專屬樣式 ================= */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f9e79f 0%, #e6a23c 50%, #b7950b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-red-gradient {
+      background: linear-gradient(135deg, #f87171 0%, #dc2626 50%, #991b1b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-mesh-pattern {
+      background-color: #0e0d10;
+      background-image: radial-gradient(rgba(230, 162, 60, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .card-hover-glow:hover {
+      border-color: rgba(245, 200, 105, 0.55);
+      box-shadow: 0 10px 30px -5px rgba(230, 162, 60, 0.18);
+    }
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(230, 162, 60, 0.35);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(230, 162, 60, 0.7);
+    }
+  </style>
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    /* 自訂家將地圖深色主題樣式 */
+    #chiayiJiangLeafletMap {
+      z-index: 1;
+      background-color: #151418;
+    }
+    .leaflet-popup-content-wrapper {
+      background: #1a181d !important;
+      color: #f5f5f4 !important;
+      border: 1px solid rgba(230, 162, 60, 0.5) !important;
+      border-radius: 0.85rem !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75) !important;
+      padding: 0 !important;
+    }
+    .leaflet-popup-content {
+      margin: 0 !important;
+      line-height: 1.5;
+    }
+    .leaflet-popup-tip {
+      background: #1a181d !important;
+      border: 1px solid rgba(230, 162, 60, 0.5) !important;
+    }
+    .leaflet-popup-close-button {
+      color: #f5c869 !important;
+      top: 6px !important;
+      right: 8px !important;
+    }
+    .jiang-map-pin {
+      transition: transform 0.2s ease;
+    }
+    .jiang-map-pin:hover {
+      transform: scale(1.2);
+      z-index: 9999 !important;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-stone-200 selection:bg-brand-gold selection:text-black flex flex-col min-h-screen">
+
+  <!-- 1. 全站統一頂部導覽列 Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="https://discoverchiayi.github.io/discoveringchiayi/web/1.0首頁.html"><img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%9C%96%E7%89%87/%E5%98%89%E7%BE%A9%E5%A4%A7%E5%AD%B8%E6%A0%A1%E5%BE%BD%E6%A8%99%E8%AA%8C%E8%88%87%E4%B8%AD%E8%8B%B1%E6%96%87%E6%A8%99%E6%BA%96%E5%AD%97ol-02%20(1).png?raw=true" alt="NCYU Logo"></a>
+      </div>
+      
+      <!-- 手機版漢堡按鈕 -->
+      <div class="menu-toggle" id="main-mobile-menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <nav>
+        <ul class="nav-menu" id="main-nav-menu">
+          <li class="nav-item">
+            <a href="https://discoverchiayi.github.io/discoveringchiayi/web/1.0首頁.html" class="nav-link">首頁</a>
+          </li>
+          <li class="nav-item">
+            <a href="https://discoverchiayi.github.io/discoveringchiayi/web/2.0計畫團隊.html" class="nav-link">計畫團隊</a>
+          </li>
+          <li class="nav-item">
+            <a href="https://discoverchiayi.github.io/discoveringchiayi/web/3.0課程介紹.html" class="nav-link">課程介紹</a>
+            <div class="dropdown-menu">
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/3.1課程地圖.html" class="dropdown-item">課程地圖</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/3.2課程內容.html" class="dropdown-item">課程內容</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.0課程成果.html" class="nav-link active">課程成果</a>
+            <div class="dropdown-menu">
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.1大學國文.html" class="dropdown-item">大學國文(II) -嘉義現代文學選讀</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.2詩歌吟唱.html" class="dropdown-item">詩歌吟唱與欣賞</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.3木都嘉義.html" class="dropdown-item">木都嘉義</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.4家將文化.html" class="dropdown-item">家將文化體驗與數位展示</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.5博物館.html" class="dropdown-item">博物館與地方文化</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.6編輯與設計.html" class="dropdown-item">編輯與設計</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.7空間資訊.html" class="dropdown-item">空間資訊在數位學習的應用</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/4.8網站建置.html" class="dropdown-item">網站建置與管理</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="https://discoverchiayi.github.io/discoveringchiayi/web/5.0活動訊息.html" class="nav-link">活動訊息</a>
+            <div class="dropdown-menu">
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/5.1校內活動.html" class="dropdown-item">校內活動</a>
+              <a href="https://discoverchiayi.github.io/discoveringchiayi/web/5.2校外活動.html" class="dropdown-item">校外活動</a>
+              <div class="dropdown-item has-submenu">
+                <span>活動紀實</span>
+                <span style="margin-left: 12px; font-size: 12px;">❯</span>
+                <div class="submenu">
+                  <a href="https://discoverchiayi.github.io/discoveringchiayi/web/5.3.1 113-2校內活動紀錄.html">113-2</a>
+                  <a href="records-114-1.html">114-1</a>
+                  <a href="https://discoverchiayi.github.io/discoveringchiayi/web/5.3.2 114-1校內活動紀錄.html">114-2</a>
+                  <a href="https://discoverchiayi.github.io/discoveringchiayi/web/5.3.3 114-2校內活動紀錄.html">115-1</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="https://discoverchiayi.github.io/discoveringchiayi/web/6.0相關連結.html" class="nav-link">相關連結</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. 諸羅神將頁內黏性子導覽列 (緊貼全站頁首下方 top-[70px]) -->
+  <div class="sticky top-[70px] left-0 right-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center space-x-3 group">
+        <div class="w-9 h-9 rounded-full border border-brand-gold/70 flex items-center justify-center bg-brand-crimson/20 shadow-lg group-hover:border-brand-goldLight transition">
+          <span class="font-serif font-black text-brand-goldLight text-base">將</span>
+        </div>
+        <div>
+          <span class="font-serif text-base md:text-lg font-bold tracking-wider text-stone-100 block leading-tight">諸羅神將</span>
+          <span class="text-[10px] tracking-widest text-brand-goldLight/80 block uppercase font-mono">Chiayi Ba Jia Jiang</span>
+        </div>
+      </a>
+
+      <!-- Sub Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-7 text-sm font-medium tracking-wide font-serif">
+        <a href="#origin" class="text-stone-300 hover:text-brand-goldLight transition">源流窟譽</a>
+        <a href="#roster" class="text-stone-300 hover:text-brand-goldLight transition">神將序列</a>
+        <a href="#face-taboo" class="text-stone-300 hover:text-brand-goldLight transition">臉譜儀軌</a>
+        <a href="#formations" class="text-stone-300 hover:text-brand-goldLight transition">陣法步態</a>
+        <a href="#landmarks" class="text-stone-300 hover:text-brand-goldLight transition">代表堂館</a>
+        <a href="#quiz" class="px-4 py-1.5 rounded-full border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-black transition text-xs font-bold tracking-wider">
+          神將堂測驗
+        </a>
+      </nav>
+
+      <!-- Sub Mobile Menu Toggle Button -->
+      <button id="subMobileMenuBtn" class="md:hidden text-stone-300 hover:text-brand-goldLight p-2" aria-label="切換專題選單">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Sub Mobile Nav Dropdown -->
+    <div id="subMobileMenu" class="hidden md:hidden bg-brand-surface border-b border-brand-border px-6 py-4 space-y-3 font-serif">
+      <a href="#origin" class="block text-stone-200 py-1 hover:text-brand-goldLight mobile-nav-link">源流窟譽</a>
+      <a href="#roster" class="block text-stone-200 py-1 hover:text-brand-goldLight mobile-nav-link">神將序列</a>
+      <a href="#face-taboo" class="block text-stone-200 py-1 hover:text-brand-goldLight mobile-nav-link">臉譜儀軌</a>
+      <a href="#formations" class="block text-stone-200 py-1 hover:text-brand-goldLight mobile-nav-link">陣法步態</a>
+      <a href="#landmarks" class="block text-stone-200 py-1 hover:text-brand-goldLight mobile-nav-link">代表堂館</a>
+      <a href="#quiz" class="block text-center py-2 rounded-lg bg-brand-gold text-black font-bold text-sm mobile-nav-link">
+        參與知識測驗
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. 主要內容區域 -->
+  <main class="relative bg-mesh-pattern flex-1">
+
+    <!-- ================= 1. Hero Section ================= -->
+    <section id="hero" class="relative min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
+      <div class="absolute top-1/4 -left-20 w-80 h-80 bg-brand-crimson/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-brand-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-4xl mx-auto text-center z-10">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+          <span class="px-3.5 py-1 text-xs font-semibold tracking-widest rounded-full bg-brand-surfaceCard border border-brand-gold/40 text-brand-goldLight uppercase">
+            無形文化資產保存
+          </span>
+          <span class="px-3.5 py-1 text-xs font-semibold tracking-widest rounded-full bg-brand-surfaceCard border border-brand-crimson/50 text-red-400">
+            全台家將發祥搖籃
+          </span>
+          <span class="px-3.5 py-1 text-xs font-semibold tracking-widest rounded-full bg-brand-surfaceCard border border-stone-700 text-stone-400">
+            六大流派・三師古禮
+          </span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight mb-6">
+          <span class="text-stone-100">威武諸羅</span>
+          <span class="block mt-2 text-gold-gradient">神將風華</span>
+        </h1>
+
+        <p class="font-serif text-lg sm:text-2xl text-stone-300 font-medium max-w-2xl mx-auto leading-relaxed mb-8">
+          探訪全台「家將窟」百年信仰、深邃臉譜神韻與森嚴步法之美。
+        </p>
+
+        <p class="text-stone-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-10">
+          嘉義市為台灣家將文化的重鎮核心。由城隍、五福大帝巡狩駕前差役衍繹而來，兼具宗教護駕、除煞驅瘟與民間面具彩繪藝術的極致結晶。
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#roster" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-black font-black tracking-wider shadow-lg hover:shadow-amber-500/20 hover:scale-[1.02] active:scale-[0.98] transition flex items-center justify-center gap-2 font-serif text-base">
+            <span>觀照神將威儀</span>
+            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          </a>
+          <a href="#origin" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-goldLight text-stone-200 hover:text-brand-goldLight transition flex items-center justify-center gap-2 font-serif text-base">
+            <span>探索家將窟歷史</span>
+            <i data-lucide="scroll" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 pt-10 border-t border-brand-border">
+          <div class="p-3">
+            <div class="font-serif text-3xl font-bold text-brand-goldLight">1918</div>
+            <div class="text-xs text-stone-400 mt-1">慈濟宮如意振裕堂創立</div>
+          </div>
+          <div class="p-3">
+            <div class="font-serif text-3xl font-bold text-brand-goldLight">六大派</div>
+            <div class="text-xs text-stone-400 mt-1">吉・義・拱・廣・振・巡</div>
+          </div>
+          <div class="p-3">
+            <div class="font-serif text-3xl font-bold text-brand-goldLight">三師制</div>
+            <div class="text-xs text-stone-400 mt-1">法師・導師・面師古禮</div>
+          </div>
+          <div class="p-3">
+            <div class="font-serif text-3xl font-bold text-brand-goldLight">家將</div>
+            <div class="text-xs text-stone-400 mt-1">民俗重要文化資產</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. Origin & Lineages ================= -->
+    <section id="origin" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-border relative">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-4xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 text-brand-goldLight text-xs font-bold tracking-widest uppercase mb-3">
+            <i data-lucide="history" class="w-4 h-4"></i>
+            <span>百年源流・開枝散葉 | ORIGINS & LINEAGE</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-5xl font-black text-stone-100 tracking-tight leading-tight">
+            嘉義為何被尊為「家將窟」？
+          </h2>
+          <p class="font-serif text-xl sm:text-3xl font-bold text-gold-gradient mt-3 tracking-wide">
+            源於臺南府城，鼎盛於嘉義諸羅
+          </p>
+
+          <div class="mt-8 space-y-5 text-left sm:text-center text-stone-300 text-base sm:text-lg leading-relaxed bg-brand-surfaceCard p-6 sm:p-9 rounded-2xl border border-brand-border shadow-xl">
+            <p>
+              「家將」發源於臺南府城，最早源自全臺白龍庵與全臺西來庵五福大帝信仰。日治時期爆發余清芳領導的「西來庵事件」後，部分家將藝師與人員為避官方追捕遷往嘉義地區，隨後慈濟宮奉請台南白龍庵名師傳承並成立如意振裕堂，將高深技藝與嚴謹宗教儀規帶到諸羅。
+            </p>
+            <p>
+              建於 1715 年的嘉義城隍廟，在日治時期傳統廟宇受壓抑的歷史背景下，積極庇護了地方信仰與神將團體；戰後隨著宗教活動復甦，家將文化在此深根怒放，演變出什家將（吉、義、拱、廣四大系統）與八家將（振、巡等主要派系）共六大流派，奠定了嘉義全臺家將重鎮的崇高地位。
+            </p>
+            <p class="text-stone-400">
+              嘉義完整保留了家將「三師」（法師、導師、面師）與古禮出軍的嚴謹傳統，密度之高、身段之講究、面譜之精巧冠絕全臺，因而搏得<strong class="text-brand-goldLight font-semibold">「家將窟」</strong>與<strong class="text-brand-goldLight font-semibold">「全台家將之鄉」</strong>的歷史盛譽。
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Pillars of History -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div class="bg-brand-surfaceCard rounded-2xl p-7 border border-brand-border card-hover-glow transition group">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-brand-goldLight mb-6 group-hover:scale-110 transition">
+              <i data-lucide="landmark" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-100 mb-2">府城源流・避難深耕</h3>
+            <p class="text-sm text-brand-goldLight/90 mb-3 font-semibold">白龍庵・西來庵避難入嘉</p>
+            <p class="text-base text-stone-400 leading-relaxed">
+              家將發源於臺南，西來庵事件後藝師避難入嘉；嘉義城隍廟於日治宗教壓抑之際大力庇護地方神將，戰後全面復甦。
+            </p>
+          </div>
+
+          <div class="bg-brand-surfaceCard rounded-2xl p-7 border border-brand-border card-hover-glow transition group">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 mb-6 group-hover:scale-110 transition">
+              <i data-lucide="git-branch" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-100 mb-2">六大流派・百家爭鳴</h3>
+            <p class="text-sm text-red-400/90 mb-3 font-semibold">什家將四大系・八家將兩派</p>
+            <p class="text-base text-stone-400 leading-relaxed">
+              傳入嘉義後演繹出什家將「吉、義、拱、廣」四大系統與八家將「振、巡」等主要派系，步伐各具剛猛、莊嚴與矯健之美。
+            </p>
+          </div>
+
+          <div class="bg-brand-surfaceCard rounded-2xl p-7 border border-brand-border card-hover-glow transition group">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-100 mb-2">三師傳承・古禮出軍</h3>
+            <p class="text-sm text-emerald-400/90 mb-3 font-semibold">法師・導師・面師法統完整</p>
+            <p class="text-base text-stone-400 leading-relaxed">
+              完備保存科儀法統，全台各地籌組將團多延請嘉義名師「開館」傳授，確立嘉義不可撼動的家將原真信仰地標。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. Roster Showcase (Interactive Filter & 3D Flip Cards) ================= -->
+    <section id="roster" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-border bg-brand-surface/50">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <div class="inline-flex items-center gap-2 text-brand-goldLight text-xs font-bold tracking-widest uppercase mb-2">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span>THE DIVINE HIERARCHY・將爺神職</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-black text-stone-100 tracking-wider">
+            神將序列・<span class="text-gold-gradient">各司其職</span>
+          </h2>
+          <p class="text-stone-400 text-base sm:text-lg mt-3 font-sans leading-relaxed">
+            家將隊伍如同一座行動的陰陽法庭，從開路、傳令、拘提、審問、行刑至判決，十三位尊神職責分明、軍容嚴整。
+          </p>
+          <p class="text-xs sm:text-sm text-brand-goldLight/80 mt-2 font-serif flex items-center justify-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            點選卡片即可翻轉，查閱將爺面譜、法器與步態詳述
+          </p>
+        </div>
+
+        <!-- Filter Buttons Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-12">
+          <button data-filter="all" class="filter-btn active-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-serif font-bold transition-all duration-300 flex items-center gap-1.5 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 text-black shadow-lg shadow-amber-500/20 scale-105 border border-amber-400/80">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>全部 (13)</span>
+          </button>
+
+          <button data-filter="vanguard" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-serif font-bold transition-all duration-300 flex items-center gap-1.5 bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold hover:text-brand-goldLight">
+            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+            <span>先鋒前哨 (刑具爺/文武差)</span>
+          </button>
+
+          <button data-filter="generals" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-serif font-bold transition-all duration-300 flex items-center gap-1.5 bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold hover:text-brand-goldLight">
+            <i data-lucide="swords" class="w-4 h-4"></i>
+            <span>四大將軍 (甘柳謝范)</span>
+          </button>
+
+          <button data-filter="seasons" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-serif font-bold transition-all duration-300 flex items-center gap-1.5 bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold hover:text-brand-goldLight">
+            <i data-lucide="sun-snow" class="w-4 h-4"></i>
+            <span>四季大神 (春夏秋冬)</span>
+          </button>
+
+          <button data-filter="judges" class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-serif font-bold transition-all duration-300 flex items-center gap-1.5 bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold hover:text-brand-goldLight">
+            <i data-lucide="scale" class="w-4 h-4"></i>
+            <span>司法裁判 (文武判官)</span>
+          </button>
+        </div>
+
+        <!-- 13 Standardized 3D Flip Cards Grid -->
+        <div id="rosterGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 00. 刑具爺 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="vanguard">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">持刑開路・前哨先鋒</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">刑具爺</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">什役 / 將團先鋒領隊</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">00</span>
+                  </div>
+
+                  <!-- 編制說明區塊 (取代照片位置) -->
+                  <div class="flex-1 w-full my-2 rounded-xl bg-black/45 border border-brand-gold/30 p-4 sm:p-5 flex flex-col justify-center gap-2.5 min-h-0">
+                    <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                      通常不開全臉，著素臉或清秀面、畫兩撇威嚴鬍渣，頭戴斗笠，神態莊重自若。
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span><h4 class="font-serif text-lg font-bold text-stone-100">刑具爺・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-brand-goldLight/80">NO. 00</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>開路引道・震懾幽冥・整飭軍紀法紀</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>挑刑具擔位列全陣最前鋒，負責開路引道、震懾幽冥邪祟，以金屬敲擊聲通告陰陽神將巡境。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>通常不開全臉，著素臉或清秀面、畫兩撇威嚴鬍渣，頭戴斗笠，神態莊重自若。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>挑「刑具擔」，內掛火籤、夾棍、皮鞭、手銬、腳鐐、戒木等各類拷問刑具。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>步伐節奏沉穩鏗鏘，肩挑扁擔隨步伐搖曳撞擊，以清脆法器聲響號令引導全陣進退。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 01. 文差爺 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="vanguard">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">接令傳檄・前哨差爺</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">文差爺</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">陳將軍 / 接令官</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">01</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「文差爺」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E6%96%87%E5%B7%AE1.jpg?raw=true" alt="文差爺" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span><h4 class="font-serif text-lg font-bold text-stone-100">文差爺・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-brand-goldLight/80">NO. 01</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>銜奉神命・宣諭三界・令出必行</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>專門負責接領主神（王爺、城隍）之法旨令意，並行走前哨宣達軍令任務。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>小開臉，通常為俊秀童子臉或花臉，神韻莊嚴靈敏且雙目澄澈。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手執「主神令旗」與令牌，負有宣示神威之權責。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>身形輕捷俐落，走「走馬」步伐前哨引導，與武差互為表裡、緊密呼應。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02. 武差爺 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="vanguard">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-brand-crimson/25 text-red-400 border-brand-crimson/50 border">傳令緝拿・督軍押陣</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">武差爺</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">劉將軍 / 差令官</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-crimson/40">02</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「武差爺」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E6%AD%A6%E5%B7%AE1.jpg?raw=true" alt="武差爺" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-crimson"></span><h4 class="font-serif text-lg font-bold text-stone-100">武差爺・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-red-400">NO. 02</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>令旗揮動・群將景從・軍令如山</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>督軍押陣，接令後將法旨迅捷傳達前方四大將軍，回報前線巡查敵情。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>開小武面，眉宇英氣逼人，威猛剛毅，目光如炬。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手執「令旗」與法器（火籤），專司傳令與督促部隊緝拿。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>架勢勇猛沉著，開步剛勁有力，常跨大步跳躍，與文差交錯巡查。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03. 謝將軍（七爺） -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="generals">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">四大將軍・前排捕盜</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">謝將軍（七爺）</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">謝必安 / 白無常</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">03</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「謝將軍（七爺）」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E8%AC%9D%E5%B0%87%E8%BB%8D1.jpg?raw=true" alt="謝將軍（七爺）" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span><h4 class="font-serif text-lg font-bold text-stone-100">謝將軍（七爺）・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-brand-goldLight/80">NO. 03</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>一見大吉・善念長存・剛柔並濟</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>專司日間巡緝陽壽已盡之惡徒亡魂，手持火籤明正典刑、緝捕拘押。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>白底鶴面，額頭描繪鮮紅迎福「蝙蝠」，吐長舌，威嚴而內斂。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>一手持羽扇護面，一手執「魚枷」或「火籤（虎頭牌）」。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>身形修長高挑，步伐輕盈飄逸，常走鶴步、高踏步，身段飄灑如仙。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04. 范將軍（八爺） -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="generals">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-brand-crimson/25 text-red-400 border-brand-crimson/50 border">四大將軍・前排捕盜</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">范將軍（八爺）</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">范無救 / 黑無常</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-crimson/40">04</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「范將軍（八爺）」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E8%8C%83%E5%B0%87%E8%BB%8D1.jpg?raw=true" alt="范將軍（八爺）" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-crimson"></span><h4 class="font-serif text-lg font-bold text-stone-100">范將軍（八爺）・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-red-400">NO. 04</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>善惡分明・雷霆重擊・邪魅喪膽</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>專司鎖拿抵抗拒捕之凶煞厲鬼，緝捕重犯，與謝將軍情深義重、合力執法。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>全黑底猴臉或虎面，雙目暴凸圓睜，滿面怒容，令邪魔望風披靡。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手執「方牌」（書寫善惡分明）與「鐵鍊（鎖鐐、腳鐐）」。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>身矮步沉，走虎步、低盤蹬步，左右急閃跳躍，動作剛猛無比。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05. 甘將軍 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="generals">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">四大將軍・掌刑訊問</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">甘將軍</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">甘鵬飛 / 日巡將軍</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">05</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「甘將軍」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E7%94%98%E5%B0%87%E8%BB%8D1.jpg?raw=true" alt="甘將軍" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span><h4 class="font-serif text-lg font-bold text-stone-100">甘將軍・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-brand-goldLight/80">NO. 05</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>陰陽雙面・秉公執法・鐵面無私</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>掌管日間巡行與查察陽界善惡，大堂審訊時負責掌管行刑訊問、整飭威儀。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>黑紅對開之「陰陽臉」（或紅底黑紋面），象徵日審陽界、鐵面無私。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手持「板批（戒棍）」與羽扇，拍擊地面發出震撼巨響。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>身形端正開闊，行沉穩大步，與柳爺左右對峙互為犄角。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06. 柳將軍 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="generals">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">四大將軍・掌刑訊問</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">柳將軍</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">柳鈺 / 夜巡將軍</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">06</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「柳將軍」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E6%9F%B3%E5%B0%87%E8%BB%8D1.jpg?raw=true" alt="柳將軍" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span><h4 class="font-serif text-lg font-bold text-stone-100">柳將軍・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-brand-goldLight/80">NO. 06</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>夜巡震魔・鐵腕拷訊・幽冥辟易</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>專司夜間巡狩與拘拿幽冥厲鬼，防範凶煞夜間作祟，專責審問行刑。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>開「歪嘴章魚臉」或黑白凹臉，嘴歪眼斜、神態猙獰可怖，令惡鬼膽寒。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手執「板批（戒棍）」與羽扇，揮舞時風聲凜冽。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>身段偏低且扭轉幅度大，身法靈活刁鑽且武術張力十足，透出肅殺威嚴。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07. 春大神 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="seasons">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">四季大神・東方春令</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">春大神</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">春生 / 洪將軍</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">07</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「春大神」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E6%98%A5%E5%A4%A7%E7%A5%9E1.jpg?raw=true" alt="春大神" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><h4 class="font-serif text-lg font-bold text-stone-100">春大神・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-emerald-400">NO. 07</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>東方春生・火烙明刑・萬物生發</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>著青袍，掌管東方與春季生機；大堂審訊時負責施以「火烙之刑」嚴懲惡徒。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>開青面或紅面「蓮花臉」，色彩斑斕典雅，具萬物萌發之神聖美感。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手提「火盆（烙刑器具）」與刑具擔，審核冥頑不靈的惡徒。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>步法平穩深沉，鎮守東方陣位，與夏大神相互交錯走位。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 08. 夏大神 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="seasons">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">四季大神・南方夏令</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">夏大神</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">夏長 / 曹將軍</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">08</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「夏大神」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E5%A4%8F%E5%A4%A7%E7%A5%9E1.jpg?raw=true" alt="夏大神" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span><h4 class="font-serif text-lg font-bold text-stone-100">夏大神・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-red-400">NO. 08</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>南方夏長・銅鼎復審・烈陽熾盛</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>著紅袍，掌管南方與夏季烈陽；當受審罪徒受烙刑昏厥時，負責澆水潑醒復審。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>開紅面「葫蘆臉」，威風堂堂，神采飛揚，象徵盛夏陽剛之威。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手捧「銅鼎（火鼎或潑醒器具）」，以冷水或符藥澆淋昏迷罪魂。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>身法剛猛，步伐躍動有力，走四角八卦陣南位，氣勢如虹。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 09. 秋大神 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="seasons">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">四季大神・西方秋令</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">秋大神</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">秋收 / 劉將軍</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">09</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「秋大神」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E7%A7%8B%E5%A4%A7%E7%A5%9E1.jpg?raw=true" alt="秋大神" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><h4 class="font-serif text-lg font-bold text-stone-100">秋大神・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-amber-300">NO. 09</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>西方秋收・銅錘肅殺・無可遁形</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>著白袍，掌管西方秋令；施加「敲骨刑（竹板拷訊）」，取天地肅殺之律法嚴威。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>開金黃花臉或白底「鳥面（鵬鳥啄紋）」，雙目如鷹隼般銳利逼人。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手持「銅錘」與蛇竹（竹節刑具），使狡黠罪犯不敢隱瞞欺妄。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>起落迅捷俐落，眼神專注鎖定前方，走八卦四角之西方陣位。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. 冬大神 -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="seasons">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <!-- FRONT: 標題 + 臉譜照片 -->
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-[#e6a23c]/15 text-brand-goldLight border-brand-gold/40 border">四季大神・北方冬令</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">冬大神</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">冬藏 / 何將軍</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-goldDim/40">10</span>
+                  </div>
+
+                  <!-- 👉 請在此替換「冬大神」的臉譜圖片網址 -->
+                  <div class="flex-1 w-full my-2 rounded-xl overflow-hidden bg-black/50 border border-brand-border/60 flex items-center justify-center min-h-0">
+                    <img src="https://github.com/discoverchiayi/discoveringchiayi/blob/main/%E5%AE%B6%E5%B0%87%E8%87%89%E8%AD%9C/%E5%86%AC%E5%A4%A7%E7%A5%9E1.jpg?raw=true" alt="冬大神" class="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105">
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+
+              <!-- BACK: 象徵意義 + 詳細典故 -->
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span><h4 class="font-serif text-lg font-bold text-stone-100">冬大神・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-sky-400">NO. 10</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>北方冬藏・玄冥威懾・終局裁判</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>著黑袍，掌管北方與冬季寒凍；在審訊末段以「毒蛇威嚇之刑」逼令重犯招供。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>開黑面「虎紋臉」或金瓜紋臉，線條粗獷霸氣，神態極為兇悍威武。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手拿「巨蟒（毒蛇）」與鎖鏈，以玄冥寒氣與毒物懾服冥頑惡鬼。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>腳步沉穩凝重，蹲襠坐馬沉著壓陣，演繹陰陽互化四時之末。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. 文判官 (無臉譜照片，改以編制差異文字說明呈現) -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="judges">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-brand-crimson/25 text-red-400 border-brand-crimson/50 border">最高裁判・司法樞紐</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">文判官</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">主判善惡・生死簿主掌官</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-crimson/40">11</span>
+                  </div>
+                  <div class="flex-1 w-full my-2 rounded-xl bg-black/45 border border-brand-gold/30 p-4 sm:p-5 flex flex-col justify-center gap-2.5 min-h-0">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 font-serif">
+                        什家將專屬配置（八家將無此編制）
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                      溫文儒雅的面具或莊嚴白臉赤髯，頭戴文官官帽，身穿大紅文官朝服。
+                    </p>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-crimson"></span><h4 class="font-serif text-lg font-bold text-stone-100">文判官・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-red-400">NO. 11</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【編制說明】</strong>僅見於「什家將」陣容，八家將無此神職。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>硃筆生死・功過明鏡・報應不爽</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>位列主神身側，職掌陽世與陰間之功過福禍，依律翻查並裁定魂魄善惡發落。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>溫文儒雅的面具或莊嚴白臉赤髯，頭戴文官官帽，身穿大紅文官朝服。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>右手執「硃砂毛筆」，左手捧「生死簿（善惡簿）」，硃筆一點定善惡。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>行步方正端莊，文官端坐身段，居於陣容中後方樞紐，體現至高法理。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. 武判官 (無臉譜照片，改以編制差異文字說明呈現) -->
+          <div class="roster-card group perspective-1000 h-[470px] sm:h-[490px] cursor-pointer" data-category="judges">
+            <div class="flip-inner relative w-full h-full transform-style-3d transition-transform duration-700 rounded-2xl shadow-xl">
+              <div class="flip-front absolute inset-0 w-full h-full backface-hidden bg-brand-surfaceCard rounded-2xl border border-brand-border p-6 sm:p-7 flex flex-col justify-between card-hover-glow transition">
+                <div class="flex flex-col flex-1 min-h-0">
+                  <div class="flex justify-between items-start mb-3">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-brand-crimson/25 text-red-400 border-brand-crimson/50 border">最高裁判・行刑總管</span>
+                      <h3 class="text-2xl sm:text-3xl font-serif font-black text-stone-100 mt-2">武判官</h3>
+                      <p class="text-xs sm:text-sm text-stone-400 mt-0.5">督導行刑・押解總管</p>
+                    </div>
+                    <span class="text-4xl sm:text-5xl font-display font-bold text-brand-crimson/40">12</span>
+                  </div>
+                  <div class="flex-1 w-full my-2 rounded-xl bg-black/45 border border-brand-gold/30 p-4 sm:p-5 flex flex-col justify-center gap-2.5 min-h-0">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 font-serif">
+                        什家將專屬配置（八家將無此編制）
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                      金臉或怒目朱面、虯髯怒張，威嚴肅穆，全副金甲戰袍。
+                    </p>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-goldLight/90 font-serif flex-shrink-0">
+                  <span class="flex items-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i>點擊查看象徵、職司與法器</span>
+                  <span class="w-7 h-7 rounded-full bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-gold"></i></span>
+                </div>
+              </div>
+              <div class="flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface rounded-2xl border border-brand-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+                <div class="flex justify-between items-center pb-3 border-b border-brand-border/80">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-crimson"></span><h4 class="font-serif text-lg font-bold text-stone-100">武判官・詳細典故</h4></div>
+                  <span class="text-xs font-mono text-red-400">NO. 12</span>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed overflow-y-auto pr-1 my-3 custom-scrollbar flex-1">
+                  <p><strong class="text-brand-goldLight font-bold">【編制說明】</strong>僅見於「什家將」陣容，八家將無此神職。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【象徵意義】</strong>金鞭裂地・執法嚴明・鬼魅伏誅</p>
+                  <p><strong class="text-brand-goldLight font-bold">【職司任務】</strong>負責押解冥頑重刑犯魂魄，並在文判判決確定後，嚴厲督促差役行刑或斬立決。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【臉譜特徵】</strong>金臉或怒目朱面、虯髯怒張，威嚴肅穆，全副金甲戰袍。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【執掌法器】</strong>手執「九節雙鞭」或金錘、鐵鐧，專責震懾鎮壓頑抗幽靈。</p>
+                  <p><strong class="text-brand-goldLight font-bold">【身段步法】</strong>步履威武剛猛，開闔間有萬鈞之勢，鎮守家將後方防線，維持大堂秩序肅整。</p>
+                </div>
+                <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs text-stone-400">
+                  <span class="text-brand-goldLight flex items-center gap-1 font-serif"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>點擊翻回正面</span>
+                  <span class="font-mono text-stone-500">Chiayi Heritage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. Face Makeup & Taboos ================= -->
+    <section id="face-taboo" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-border">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 text-brand-goldLight text-xs font-bold tracking-widest uppercase mb-3">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+            <span>畫臉通神・嚴肅敬畏</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-black text-stone-100 tracking-wider">
+            開臉美學・<span class="text-gold-gradient">儀軌禁忌</span>
+          </h2>
+          <p class="mt-4 text-stone-400 text-base sm:text-lg leading-relaxed">
+            家將未開臉是凡人，一旦面師以油彩「開臉」並請神附身、含下「開口草」之後，即具有神格，必須遵循極為森嚴的古制戒律。
+          </p>
+          <p class="text-xs sm:text-sm text-brand-goldLight/80 mt-2 font-serif flex items-center justify-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            點擊各步驟或戒律項目卡片，即可翻閱詳細說明
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- 區塊 1：畫臉的方法 -->
+          <div class="bg-brand-surfaceCard rounded-2xl p-6 sm:p-8 border border-brand-border flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-border/60">
+                <h3 class="font-serif text-2xl font-bold text-brand-goldLight flex items-center gap-2">
+                  <i data-lucide="brush" class="w-6 h-6"></i>
+                  畫臉的方法
+                </h3>
+                <span class="text-xs font-serif text-stone-400 flex items-center gap-1">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-brand-goldLight"></i>
+                  點擊步驟翻頁
+                </span>
+              </div>
+
+              <!-- 四大步驟 2x2 方形翻牌網格 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-brand-gold/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-stone-300/15 border border-stone-400/30 flex items-center justify-center font-mono text-xs font-bold text-stone-200">01</span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-brand-goldLight transition"></i>
+                      </div>
+                      <div>
+                        <span class="text-[10px] text-brand-goldLight font-mono uppercase tracking-wider block">STEP 01</span>
+                        <h4 class="font-serif font-bold text-stone-100 text-sm sm:text-base leading-snug mt-1">第一步：淨身洗面與抹底</h4>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-brand-gold/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p><strong class="text-brand-goldLight font-bold block mb-1">【工序細節】</strong>將員開臉前需淨水潔面、靜心默禱。面師依將爺神格，以白粉或特定底彩打底，勾繪面部基本輪廓。</p>
+                      <span class="text-[11px] text-brand-goldLight flex items-center gap-1 font-serif mt-1"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-brand-gold/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-stone-800 border border-stone-600 flex items-center justify-center font-mono text-xs font-bold text-stone-300">02</span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-brand-goldLight transition"></i>
+                      </div>
+                      <div>
+                        <span class="text-[10px] text-brand-goldLight font-mono uppercase tracking-wider block">STEP 02</span>
+                        <h4 class="font-serif font-bold text-stone-100 text-sm sm:text-base leading-snug mt-1">第二步：勾勒主形與神情定型</h4>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-brand-gold/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p><strong class="text-brand-goldLight font-bold block mb-1">【工序細節】</strong>以黑墨線條精準勾出眉眼位置、嘴角獠牙與五官架構，決定凶煞威嚴、清秀儒雅或歪嘴怒目的神態意象。</p>
+                      <span class="text-[11px] text-brand-goldLight flex items-center gap-1 font-serif mt-1"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-brand-gold/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center font-mono text-xs font-bold text-brand-goldLight">03</span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-brand-goldLight transition"></i>
+                      </div>
+                      <div>
+                        <span class="text-[10px] text-brand-goldLight font-mono uppercase tracking-wider block">STEP 03</span>
+                        <h4 class="font-serif font-bold text-stone-100 text-sm sm:text-base leading-snug mt-1">第三步：五行填彩與圖騰填花</h4>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-brand-gold/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p><strong class="text-brand-goldLight font-bold block mb-1">【工序細節】</strong>按五行陰陽填入紅、黑、青、白、金等油彩，並於額頂或雙頰繪入蝙蝠、火燄、蓮花、虎紋或金翅鳥羽等神聖紋樣。</p>
+                      <span class="text-[11px] text-brand-goldLight flex items-center gap-1 font-serif mt-1"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-brand-gold/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center font-mono text-xs font-bold text-red-300">04</span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-brand-goldLight transition"></i>
+                      </div>
+                      <div>
+                        <span class="text-[10px] text-brand-goldLight font-mono uppercase tracking-wider block">STEP 04</span>
+                        <h4 class="font-serif font-bold text-stone-100 text-sm sm:text-base leading-snug mt-1">第四步：催神點硃與開靈戴冠</h4>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-brand-gold/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p><strong class="text-brand-goldLight font-bold block mb-1">【工序細節】</strong>最後以硃砂於印堂點硃開靈，將員含入開口草斷絕凡語，戴頂雉尾神冠與戰甲盔帽，正式完備神格顯化。</p>
+                      <span class="text-[11px] text-brand-goldLight flex items-center gap-1 font-serif mt-1"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs text-stone-400 font-serif">
+              <span>面師匠藝・以意成神</span>
+              <span class="text-brand-goldLight font-mono">Tradition Art</span>
+            </div>
+          </div>
+
+          <!-- 區塊 2：不可觸犯之神聖戒律 -->
+          <div class="bg-brand-surfaceCard rounded-2xl p-6 sm:p-8 border border-brand-border flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-border/60">
+                <h3 class="font-serif text-2xl font-bold text-red-400 flex items-center gap-2">
+                  <i data-lucide="alert-octagon" class="w-6 h-6"></i>
+                  不可觸犯之神聖戒律
+                </h3>
+                <span class="text-xs font-serif text-stone-400 flex items-center gap-1">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-red-400"></i>
+                  點擊戒律翻頁
+                </span>
+              </div>
+
+              <!-- 四大戒律翻牌網格 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-red-500/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400"><i data-lucide="volume-x" class="w-4 h-4"></i></span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-red-400 transition"></i>
+                      </div>
+                      <div>
+                        <h4 class="text-brand-goldLight font-bold text-base sm:text-lg font-serif">禁聲絕言</h4>
+                        <span class="text-[11px] text-stone-500 block mt-0.5">點擊觀看規範</span>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-red-500/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p>開臉後含「開口草」象徵由神做主，不得開口交談、嬉笑謾罵，違者遭神罰。</p>
+                      <span class="text-[11px] text-red-400 flex items-center gap-1 font-serif mt-2"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-red-500/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400"><i data-lucide="shield-alert" class="w-4 h-4"></i></span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-red-400 transition"></i>
+                      </div>
+                      <div>
+                        <h4 class="text-brand-goldLight font-bold text-base sm:text-lg font-serif">不得穿堂越陣</h4>
+                        <span class="text-[11px] text-stone-500 block mt-0.5">點擊觀看規範</span>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-red-500/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p>行進間閒雜人等不可由將員之間穿過或衝撞陣法，會破壞神聖結界與靈力。</p>
+                      <span class="text-[11px] text-red-400 flex items-center gap-1 font-serif mt-2"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-red-500/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400"><i data-lucide="flame" class="w-4 h-4"></i></span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-red-400 transition"></i>
+                      </div>
+                      <div>
+                        <h4 class="text-brand-goldLight font-bold text-base sm:text-lg font-serif">開光坐禁</h4>
+                        <span class="text-[11px] text-stone-500 block mt-0.5">點擊觀看規範</span>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-red-500/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p>出軍前需於廟內齋戒坐禁數日，淨身斷慾、洗滌俗世心智以迎神附靈。</p>
+                      <span class="text-[11px] text-red-400 flex items-center gap-1 font-serif mt-2"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-flip-card group perspective-1000 min-h-[140px] cursor-pointer">
+                  <div class="sub-flip-inner relative w-full h-full transform-style-3d transition-transform duration-500 rounded-xl">
+                    <div class="sub-flip-front absolute inset-0 w-full h-full backface-hidden bg-black/40 border border-brand-border/60 rounded-xl p-5 flex flex-col justify-between group-hover:border-red-500/60 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400"><i data-lucide="eye-off" class="w-4 h-4"></i></span>
+                        <i data-lucide="rotate-cw" class="w-4 h-4 text-stone-500 group-hover:text-red-400 transition"></i>
+                      </div>
+                      <div>
+                        <h4 class="text-brand-goldLight font-bold text-base sm:text-lg font-serif">避諱穢物血光</h4>
+                        <span class="text-[11px] text-stone-500 block mt-0.5">點擊觀看規範</span>
+                      </div>
+                    </div>
+                    <div class="sub-flip-back absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-brand-surface border border-red-500/60 rounded-xl p-4 flex flex-col justify-between text-xs sm:text-sm text-stone-300 leading-relaxed shadow-lg">
+                      <p>不得靠近產婦、月經、喪家或不潔之處；遇到月內房須繞道或用法器遮掩。</p>
+                      <span class="text-[11px] text-red-400 flex items-center gap-1 font-serif mt-2"><i data-lucide="rotate-ccw" class="w-3 h-3"></i>點擊翻回正面</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 提示註腳 -->
+              <div class="mt-5 p-4 rounded-xl bg-brand-gold/10 border border-brand-gold/30 text-xs sm:text-sm text-stone-300 flex items-center gap-3">
+                <i data-lucide="info" class="w-5 h-5 text-brand-goldLight shrink-0"></i>
+                <span>出陣前夕「點通神火」、面師一筆一劃「催神令」，是全台罕有的原真宗教民俗奇景。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+        <!-- ================= 諸羅家將文化地圖・堂館法統巡禮 ================= -->
+        <div id="jiang-map-section" class="mt-16 pt-12 border-t border-brand-border">
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 text-brand-goldLight text-xs font-bold tracking-widest uppercase mb-2">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>INTERACTIVE JIA-JIANG MAP・諸羅地理巡禮</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-4xl font-black text-stone-100 tracking-wider">
+              嘉義縣市家將・<span class="text-gold-gradient">分布互動地圖</span>
+            </h3>
+            <p class="text-stone-400 text-sm sm:text-base mt-2">
+              收錄嘉義縣市共 11 處代表性家將堂館，涵蓋「廣、義、吉、振、巡、拱」六大派系。點擊地圖標記或下方堂館按鈕，即時檢視詳細地址、法脈淵源與 Google 導航。
+            </p>
+
+            <!-- 六大派系篩選標籤 -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-6" id="lineageFilterBar">
+              <button data-lineage="all" class="lineage-filter-btn px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition bg-gradient-to-r from-amber-600 to-yellow-600 text-black shadow-md">
+                全部堂館 (11)
+              </button>
+              <button data-lineage="振" class="lineage-filter-btn px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold">
+                振字派 (2)
+              </button>
+              <button data-lineage="拱" class="lineage-filter-btn px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold">
+                拱字派 (4)
+              </button>
+              <button data-lineage="義" class="lineage-filter-btn px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold">
+                義字派 (2)
+              </button>
+              <button data-lineage="吉" class="lineage-filter-btn px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold">
+                吉字派 (1)
+              </button>
+              <button data-lineage="廣" class="lineage-filter-btn px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold">
+                廣字派 (1)
+              </button>
+              <button data-lineage="巡" class="lineage-filter-btn px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition bg-brand-surfaceCard border border-brand-border text-stone-300 hover:border-brand-gold">
+                巡字派 (1)
+              </button>
+            </div>
+          </div>
+
+          <!-- 互動地圖與看板雙欄佈局 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- 左側: 真實互動地圖與堂館列表 (佔 7 欄) -->
+            <div class="lg:col-span-7 bg-brand-surfaceCard p-5 sm:p-6 rounded-2xl border border-brand-border relative overflow-hidden shadow-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2 text-xs font-mono text-stone-400">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>CHIAYI JIA-JIANG INTERACTIVE MAP</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="resetJiangMapBounds()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-brand-gold/20 border border-brand-border text-brand-goldLight text-xs font-serif transition flex items-center gap-1">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>嘉義縣市全覽</span>
+                  </button>
+                  <button onclick="focusChiayiCityCenter()" class="px-2.5 py-1 rounded-lg bg-black/50 hover:bg-brand-gold/20 border border-brand-border text-stone-300 text-xs font-serif transition flex items-center gap-1">
+                    <i data-lucide="crosshairs" class="w-3.5 h-3.5"></i>
+                    <span>嘉義市區集中區</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Leaflet 互動地圖容器 -->
+              <div class="relative w-full h-[380px] sm:h-[420px] bg-black/60 rounded-xl border border-brand-border/60 overflow-hidden">
+                <div id="chiayiJiangLeafletMap" class="w-full h-full"></div>
+
+                <!-- 地圖圖例 -->
+                <div class="absolute bottom-3 left-3 z-[500] bg-brand-dark/90 backdrop-blur-md px-3 py-2 rounded-lg border border-brand-border/70 text-[11px] space-y-1 pointer-events-auto">
+                  <div class="font-serif font-bold text-stone-300 mb-0.5">六大流派色標：</div>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[260px]">
+                    <span class="flex items-center gap-1 text-amber-400"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> 振字派</span>
+                    <span class="flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> 拱字派</span>
+                    <span class="flex items-center gap-1 text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> 義字派</span>
+                    <span class="flex items-center gap-1 text-red-400"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span> 吉字派</span>
+                    <span class="flex items-center gap-1 text-purple-400"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span> 廣字派</span>
+                    <span class="flex items-center gap-1 text-sky-400"><span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span> 巡字派</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 11 處堂館快捷切換清單按鈕 -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4 max-h-[210px] overflow-y-auto pr-1 custom-scrollbar" id="hallButtonsContainer">
+                <!-- 由 JS 動態生成 11 處堂館按鈕 -->
+              </div>
+            </div>
+
+            <!-- 右側: 聯動焦點詳細堂館介紹卡片 (佔 5 欄) -->
+            <div class="lg:col-span-5 bg-brand-surfaceCard p-6 sm:p-7 rounded-2xl border border-brand-gold/50 shadow-2xl relative min-h-[480px] flex flex-col justify-between" id="hallDetailCard">
+              <div>
+                <div class="flex items-start justify-between mb-4">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span id="cardLineageBadge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 font-serif">
+                        振字派・八家將
+                      </span>
+                      <span id="cardRegionBadge" class="text-xs font-mono text-stone-400">嘉義市西區</span>
+                    </div>
+                    <h4 id="cardHallName" class="font-serif text-2xl sm:text-3xl font-black text-stone-100">
+                      如意振裕堂
+                    </h4>
+                  </div>
+                  <div id="cardIconWrap" class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-brand-goldLight shrink-0">
+                    <i data-lucide="landmark" class="w-6 h-6"></i>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 p-4 rounded-xl bg-black/40 border border-brand-border/60 mb-5 text-xs sm:text-sm">
+                  <div>
+                    <span class="text-stone-500 text-xs block">所在宮廟 / 據點</span>
+                    <span id="cardTemple" class="font-serif font-bold text-stone-200">慈濟宮</span>
+                  </div>
+                  <div>
+                    <span class="text-stone-500 text-xs block">詳細地址</span>
+                    <span id="cardAddress" class="font-serif font-bold text-stone-200">嘉義市國華街216巷1號</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 pt-1 border-t border-brand-border/40">
+                    <div>
+                      <span class="text-stone-500 text-xs block">所屬派系</span>
+                      <span id="cardLineage" class="font-serif text-brand-goldLight font-bold">振字派</span>
+                    </div>
+                    <div>
+                      <span class="text-stone-500 text-xs block">家將類型</span>
+                      <span id="cardJiangType" class="font-serif text-emerald-400 font-bold">八家將</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  <div>
+                    <strong class="text-brand-goldLight font-serif block mb-1">【堂館簡介與傳承脈絡】</strong>
+                    <p id="cardHistoryDesc" class="text-stone-300 leading-relaxed">
+                      位於慈濟宮，屬於振字派，家將類型為八家將。台南白龍庵如意增壽堂分館。
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 底部操作列：一鍵開啟 Google Maps 導航 -->
+              <div class="mt-6 pt-4 border-t border-brand-border/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <a id="cardGoogleNavBtn" href="https://www.google.com/maps/search/?api=1&query=嘉義市國華街216巷1號" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-black font-serif font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition">
+                  <i data-lucide="navigation" class="w-4 h-4"></i>
+                  <span>開啟 Google 地圖導航</span>
+                </a>
+                <span class="text-[11px] font-mono text-stone-500 text-center sm:text-right">Chiayi Heritage Map</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 7. Interactive Quiz Module ================= -->
+    <section id="quiz" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-border bg-brand-surface/20">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 text-brand-goldLight text-xs font-bold tracking-widest uppercase mb-3">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
+            <span>即時民俗互動問答</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-black text-stone-100 tracking-wider">
+            神將常識・<span class="text-gold-gradient">文化考核</span>
+          </h2>
+          <p class="mt-3 text-stone-400 text-base sm:text-lg">
+            挑戰 4 道精選問題，測試你對嘉義家將文化的認識！
+          </p>
+        </div>
+
+        <div class="bg-brand-surfaceCard rounded-2xl p-6 sm:p-10 border border-brand-border shadow-2xl relative overflow-hidden">
+          <div id="quizContent"></div>
+
+          <div id="quizResult" class="hidden text-center py-8">
+            <div class="w-16 h-16 mx-auto rounded-full bg-brand-gold/20 border border-brand-gold flex items-center justify-center text-brand-goldLight mb-4">
+              <i data-lucide="award" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-100 mb-2" id="resultTitle">完成測驗！</h3>
+            <p class="text-stone-300 text-sm mb-6" id="resultScoreDesc"></p>
+            <button id="retryQuizBtn" class="px-6 py-2.5 rounded-xl bg-brand-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-brand-goldLight transition">
+              重新挑戰一次
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. 全站統一頁尾 (Footer) -->
+  <footer class="site-footer">
+    <div class="site-container footer-container">
+      <div>
+        <img src="https://raw.githubusercontent.com/discoverchiayi/discoveringchiayi/refs/heads/main/%E5%9C%96%E7%89%87/%E5%98%89%E7%BE%A9%E5%A4%A7%E5%AD%B8%E6%A0%A1%E5%BE%BD%E6%A8%99%E8%AA%8C%E8%88%87%E4%B8%AD%E8%8B%B1%E6%96%87%E6%A8%99%E6%BA%96%E5%AD%97ol-02.png" alt="NCYU Logo" style="height: 140px;">
+      </div>
+      <div class="footer-info">
+        <h4>數位跨域「嘉義巡禮」再現諸羅人文風華</h4>
+        <p>教育部第二期數位人文創新人才培育計畫</p>
+        <p>蘭潭校區：600嘉義市東區學府路300號</p>
+        <p>民雄校區：621嘉義縣民雄鄉文隆村85號</p>
+        <p>聯絡方式：ncyu.dh@gmail.com</p>
+      </div>
+      <div>
+        <img src="https://raw.githubusercontent.com/discoverchiayi/discoveringchiayi/refs/heads/main/%E5%9C%96%E7%89%87/%E6%95%B8%E4%BD%8D%E4%BA%BA%E6%96%87(%E7%9F%AD%E7%89%88)_%E7%99%BD.png" alt="教育部數位人文計畫 Logo" style="height: 80px;">
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= Vanilla JavaScript Logic ================= -->
+  <script>
+    // ---------------- 0. Main Site Navigation Toggle ----------------
+    const mainToggleBtn = document.getElementById('main-mobile-menu-toggle');
+    const mainNavMenu = document.getElementById('main-nav-menu');
+    if (mainToggleBtn && mainNavMenu) {
+      mainToggleBtn.addEventListener('click', () => {
+        mainNavMenu.classList.toggle('show');
+      });
+    }
+
+    // ---------------- 1. Quiz Logic ----------------
+    const quizQuestions = [
+      {
+        question: "嘉義家將文化之所以被尊稱為「家將窟」，最關鍵的百年起點源自哪一座堂館？",
+        options: [
+          "嘉義慈濟宮・如意振裕堂",
+          "嘉邑城隍廟・吉勝堂",
+          "宣信街共義堂",
+          "九天五義堂"
+        ],
+        answer: 0,
+        explanation: "1918年（大正七年）嘉義慈濟宮迎請台南白龍庵名師成立「如意振裕堂」，由此開枝散葉，奠定嘉義「家將窟」盛名。"
+      },
+      {
+        question: "在標準的什家將陣列最前端，挑著掛滿各類法器鐵鍊、沿路發出清脆金屬碰撞聲的是哪一位？",
+        options: [
+          "文差爺",
+          "刑具爺（什役）",
+          "甘將軍",
+          "武判官"
+        ],
+        answer: 1,
+        explanation: "刑具爺（什役）挑著刑具擔在最前方開路，擔子內裝有枷鎖、皮鞭、夾棍等，金屬撞擊聲代表警戒與除煞。"
+      },
+      {
+        question: "傳統民俗中，家將團員「開臉」並請神附體之後，口中含著草，嚴格禁止進行哪項行為？",
+        options: [
+          "禁止踏大步",
+          "禁止開口說話與嬉笑（噤聲）",
+          "禁止手持羽扇",
+          "禁止配戴帽子"
+        ],
+        answer: 1,
+        explanation: "開臉後將員即已「神格化」，口含「開口草」象徵由神明主宰，嚴格禁聲、不得妄言笑鬧，違反會受神懲。"
+      },
+      {
+        question: "在四爺將軍中，面部開「黑紅對開之陰陽臉」，手持戒棍板批的是哪一位神將？",
+        options: [
+          "范將軍（二爺）",
+          "謝將軍（大爺）",
+          "甘將軍（甘鵬飛）",
+          "柳將軍（柳鈺）"
+        ],
+        answer: 2,
+        explanation: "甘爺臉譜為陰陽臉（半紅半黑），象徵其日巡陽間、明辨是非、懲惡揚善的剛正職能。"
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let hasAnsweredCurrent = false;
+
+    const quizContent = document.getElementById('quizContent');
+    const quizResult = document.getElementById('quizResult');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultScoreDesc = document.getElementById('resultScoreDesc');
+    const retryQuizBtn = document.getElementById('retryQuizBtn');
+
+    function loadQuizQuestion(index) {
+      hasAnsweredCurrent = false;
+      const q = quizQuestions[index];
+      
+      quizContent.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-mono text-brand-goldLight tracking-widest uppercase">
+            QUESTION ${index + 1} OF ${quizQuestions.length}
+          </span>
+          <span class="text-xs text-stone-500 font-mono">
+            得分進度: ${quizScore * 25} 分
+          </span>
+        </div>
+
+        <h4 class="font-serif text-xl sm:text-2xl font-bold text-stone-100 mb-6 leading-snug">
+          ${q.question}
+        </h4>
+
+        <div class="space-y-4 mb-6" id="optionsBox">
+          ${q.options.map((opt, i) => `
+            <button class="quiz-opt-btn w-full text-left p-4 sm:p-5 rounded-xl bg-black/40 border border-brand-border hover:border-brand-goldLight text-stone-200 text-base sm:text-lg font-medium transition flex items-center justify-between" data-index="${i}">
+              <span>${opt}</span>
+              <span class="w-6 h-6 rounded-full border border-stone-600 flex items-center justify-center text-xs text-stone-400 opt-indicator">
+                ${String.fromCharCode(65 + i)}
+              </span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quizFeedback" class="hidden p-5 rounded-xl text-sm sm:text-base leading-relaxed mb-6"></div>
+
+        <div class="flex justify-end">
+          <button id="nextQuestionBtn" class="hidden px-7 py-3 rounded-xl bg-brand-gold text-black font-bold text-sm uppercase tracking-wider hover:bg-brand-goldLight transition">
+            ${index === quizQuestions.length - 1 ? '觀看測驗成果' : '下一題'}
+          </button>
+        </div>
+      `;
+
+      const optButtons = document.querySelectorAll('.quiz-opt-btn');
+      const feedbackBox = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+
+      optButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (hasAnsweredCurrent) return;
+          hasAnsweredCurrent = true;
+          const selectedIdx = parseInt(btn.dataset.index);
+          const isCorrect = selectedIdx === q.answer;
+
+          if (isCorrect) {
+            quizScore++;
+            btn.classList.add('bg-emerald-950/70', 'border-emerald-500', 'text-emerald-200');
+            feedbackBox.className = "p-5 rounded-xl text-sm sm:text-base leading-relaxed mb-6 bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 block";
+            feedbackBox.innerHTML = `<strong>恭喜答對！</strong><br>${q.explanation}`;
+          } else {
+            btn.classList.add('bg-red-950/70', 'border-red-500', 'text-red-200');
+            optButtons[q.answer].classList.add('bg-emerald-950/70', 'border-emerald-500', 'text-emerald-200');
+            feedbackBox.className = "p-5 rounded-xl text-sm sm:text-base leading-relaxed mb-6 bg-red-950/60 border border-red-500/40 text-red-200 block";
+            feedbackBox.innerHTML = `<strong>答錯囉！正確答案是：${q.options[q.answer]}</strong><br>${q.explanation}`;
+          }
+
+          nextBtn.classList.remove('hidden');
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentQuizIndex < quizQuestions.length - 1) {
+          currentQuizIndex++;
+          loadQuizQuestion(currentQuizIndex);
+        } else {
+          showQuizResults();
+        }
+      });
+    }
+
+    function showQuizResults() {
+      quizContent.classList.add('hidden');
+      quizResult.classList.remove('hidden');
+
+      const total = quizQuestions.length;
+      const pct = (quizScore / total) * 100;
+      
+      if (pct === 100) {
+        resultTitle.textContent = "神將堂傳人！滿分成就！";
+        resultScoreDesc.textContent = `你答對了全部 ${total} 題（得分 100%），對嘉義家將窟的歷史源流與面譜禮俗瞭若指掌！`;
+      } else if (pct >= 50) {
+        resultTitle.textContent = "威風凜凜！資深將迷！";
+        resultScoreDesc.textContent = `你在 ${total} 題中答對了 ${quizScore} 題（得分 ${pct}%），已經具備相當深厚的民俗常識底子！`;
+      } else {
+        resultTitle.textContent = "文化探索者！再接再厲！";
+        resultScoreDesc.textContent = `你答對了 ${quizScore} 題。重溫上述的圖鑑與儀軌章節，隨時再次挑戰吧！`;
+      }
+    }
+
+    retryQuizBtn.addEventListener('click', () => {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizResult.classList.add('hidden');
+      quizContent.classList.remove('hidden');
+      loadQuizQuestion(0);
+    });
+
+    // ---------------- 2. 3D Card Flip Interaction ----------------
+    function initCardFlips() {
+      const cards = document.querySelectorAll('.roster-card');
+      cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          const inner = card.querySelector('.flip-inner');
+          if (inner) {
+            inner.classList.toggle('rotate-y-180');
+          }
+        });
+      });
+
+      const subCards = document.querySelectorAll('.sub-flip-card');
+      subCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          const inner = card.querySelector('.sub-flip-inner');
+          if (inner) {
+            inner.classList.toggle('rotate-y-180');
+          }
+        });
+      });
+
+      const formationCards = document.querySelectorAll('.formation-flip-card');
+      formationCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          const inner = card.querySelector('.formation-flip-inner');
+          if (inner) {
+            inner.classList.toggle('rotate-y-180');
+          }
+        });
+      });
+    }
+
+    // ---------------- 3. Filter Buttons Logic ----------------
+    function initFilters() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.roster-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filterValue = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-gradient-to-r', 'from-amber-600', 'via-amber-500', 'to-yellow-600', 'text-black', 'shadow-lg', 'shadow-amber-500/20', 'scale-105', 'border-amber-400/80');
+            b.classList.add('bg-brand-surfaceCard', 'border-brand-border', 'text-stone-300');
+          });
+
+          btn.classList.add('bg-gradient-to-r', 'from-amber-600', 'via-amber-500', 'to-yellow-600', 'text-black', 'shadow-lg', 'shadow-amber-500/20', 'scale-105', 'border-amber-400/80');
+          btn.classList.remove('bg-brand-surfaceCard', 'border-brand-border', 'text-stone-300');
+
+          cards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            
+            const inner = card.querySelector('.flip-inner');
+            if (inner && inner.classList.contains('rotate-y-180')) {
+              inner.classList.remove('rotate-y-180');
+            }
+
+            if (filterValue === 'all' || category === filterValue) {
+              card.style.display = 'block';
+              card.classList.remove('opacity-0', 'scale-95');
+              card.classList.add('opacity-100', 'scale-100');
+            } else {
+              card.style.display = 'none';
+              card.classList.add('opacity-0', 'scale-95');
+              card.classList.remove('opacity-100', 'scale-100');
+            }
+          });
+        });
+      });
+    }
+
+    // ---------------- 4. Sub Mobile Menu Navigation ----------------
+    const subMobileMenuBtn = document.getElementById('subMobileMenuBtn');
+    const subMobileMenu = document.getElementById('subMobileMenu');
+    if (subMobileMenuBtn && subMobileMenu) {
+      subMobileMenuBtn.addEventListener('click', () => {
+        subMobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (subMobileMenu) subMobileMenu.classList.add('hidden');
+      });
+    });
+
+    // ---------------- 5. DomContentLoaded Initialization ----------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadQuizQuestion(0);
+      initCardFlips();
+      initFilters();
+      initJiangMapModule();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+
+    // ---------------- 6. Chiayi Jia-Jiang Interactive Map Logic (11 Halls) ----------------
+    const jiangHallsList = [
+      {
+        id: "zhenyutang",
+        name: "如意振裕堂",
+        temple: "嘉義慈濟宮",
+        region: "嘉義市西區",
+        address: "嘉義市國華街216巷1號",
+        lineage: "振",
+        jiangType: "八家將",
+        pinColor: "#f59e0b",
+        badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        tagClass: "bg-amber-500/20 text-amber-300",
+        lat: 23.47932,
+        lng: 120.44755,
+        desc: "位於慈濟宮，屬於振字派，家將類型為八家將。台南白龍庵如意增壽堂分館。"
+      },
+      {
+        id: "zhenyoutang",
+        name: "振祐堂",
+        temple: "過溝仔震安宮",
+        region: "嘉義市東區",
+        address: "嘉義市東區民族路414號",
+        lineage: "振",
+        jiangType: "八家將",
+        pinColor: "#f59e0b",
+        badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        tagClass: "bg-amber-500/20 text-amber-300",
+        lat: 23.47615,
+        lng: 120.45332,
+        desc: "位於過溝仔震安宮，屬於振字派，家將類型為八家將。"
+      },
+      {
+        id: "jishengtang",
+        name: "吉勝堂",
+        temple: "嘉邑城隍廟",
+        region: "嘉義市東區",
+        address: "嘉義市吳鳳北路168號",
+        lineage: "吉",
+        jiangType: "什家將",
+        pinColor: "#dc2626",
+        badgeClass: "bg-red-500/20 text-red-300 border-red-500/40",
+        tagClass: "bg-red-500/20 text-red-300",
+        lat: 23.47952,
+        lng: 120.45265,
+        desc: "位於城隍廟，屬於吉字派，家將類型為什家將。"
+      },
+      {
+        id: "gongyitang",
+        name: "共義堂",
+        temple: "九天殿",
+        region: "嘉義市東區",
+        address: "嘉義市朝陽街106號",
+        lineage: "義",
+        jiangType: "什家將",
+        pinColor: "#f43f5e",
+        badgeClass: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+        tagClass: "bg-rose-500/20 text-rose-300",
+        lat: 23.47645,
+        lng: 120.45572,
+        desc: "位於九天殿，屬於義字派，家將類型為什家將。"
+      },
+      {
+        id: "gongyitang_anhe",
+        name: "拱義堂",
+        temple: "南嶽殿",
+        region: "嘉義市東區",
+        address: "嘉義市東區安和街66號",
+        lineage: "義",
+        jiangType: "什家將",
+        pinColor: "#f43f5e",
+        badgeClass: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+        tagClass: "bg-rose-500/20 text-rose-300",
+        lat: 23.47985,
+        lng: 120.45882,
+        desc: "位於南嶽殿，屬於義字派，家將類型為什家將。"
+      },
+      {
+        id: "gongjitang",
+        name: "拱吉堂本館",
+        temple: "拱吉堂本館",
+        region: "嘉義市東區",
+        address: "嘉義市共和路118號",
+        lineage: "拱",
+        jiangType: "什家將",
+        pinColor: "#10b981",
+        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        tagClass: "bg-emerald-500/20 text-emerald-300",
+        lat: 23.48125,
+        lng: 120.45520,
+        desc: "屬於拱字派，家將類型為什家將。"
+      },
+      {
+        id: "gongbintang_main",
+        name: "拱斌堂",
+        temple: "暗街仔懷安宮",
+        region: "嘉義市西區",
+        address: "嘉義市仁武里北榮街22號",
+        lineage: "拱",
+        jiangType: "什家將",
+        pinColor: "#10b981",
+        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        tagClass: "bg-emerald-500/20 text-emerald-300",
+        lat: 23.48055,
+        lng: 120.44885,
+        desc: "位於暗街仔懷安宮，屬於拱字派，家將類型為什家將。"
+      },
+      {
+        id: "gongbintang_xiangu",
+        name: "拱斌堂分館（仙姑壇）",
+        temple: "仙姑壇",
+        region: "嘉義市東區",
+        address: "嘉義市東區北榮街12巷10號",
+        lineage: "拱",
+        jiangType: "什家將",
+        pinColor: "#10b981",
+        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        tagClass: "bg-emerald-500/20 text-emerald-300",
+        lat: 23.48075,
+        lng: 120.44925,
+        desc: "位於仙姑壇，屬於拱字派，家將類型為什家將。"
+      },
+      {
+        id: "gongbintang_xikou",
+        name: "拱斌堂分館（奉安宮）",
+        temple: "奉安宮",
+        region: "嘉義縣溪口鄉",
+        address: "嘉義縣溪口鄉美南村天赦14之4號",
+        lineage: "拱",
+        jiangType: "什家將",
+        pinColor: "#10b981",
+        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        tagClass: "bg-emerald-500/20 text-emerald-300",
+        lat: 23.59125,
+        lng: 120.40255,
+        desc: "位於奉安宮，屬於拱字派，家將類型為什家將。"
+      },
+      {
+        id: "shanhaizhen",
+        name: "山海鎮刑堂",
+        temple: "山海鎮刑堂",
+        region: "嘉義市西區",
+        address: "嘉義市世賢路一段639號",
+        lineage: "廣",
+        jiangType: "什家將",
+        pinColor: "#a855f7",
+        badgeClass: "bg-purple-500/20 text-purple-300 border-purple-500/40",
+        tagClass: "bg-purple-500/20 text-purple-300",
+        lat: 23.48755,
+        lng: 120.43285,
+        desc: "屬於廣字派，家將類型為什家將。"
+      },
+      {
+        id: "xuntiangtang",
+        name: "巡天堂",
+        temple: "巡天堂",
+        region: "嘉義縣水上鄉",
+        address: "嘉義縣水上鄉溪洲村外溪洲80號之21-3",
+        lineage: "巡",
+        jiangType: "八家將",
+        pinColor: "#0ea5e9",
+        badgeClass: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+        tagClass: "bg-sky-500/20 text-sky-300",
+        lat: 23.43525,
+        lng: 120.38855,
+        desc: "屬於巡字派，家將類型為八家將。"
+      }
+    ];
+
+    let jiangLeafletMap = null;
+    let jiangLeafletMarkers = {};
+
+    function initJiangMapModule() {
+      const mapEl = document.getElementById('chiayiJiangLeafletMap');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      jiangLeafletMap = L.map('chiayiJiangLeafletMap', {
+        center: [23.4795, 120.4510],
+        zoom: 14,
+        zoomControl: true
+      });
+
+      L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        attribution: '&copy; Google Maps | 嘉義家將文化分布圖鑑',
+        maxZoom: 19
+      }).addTo(jiangLeafletMap);
+
+      jiangHallsList.forEach(hall => {
+        const pinHtml = `
+          <div class="jiang-map-pin flex items-center justify-center w-8 h-8 rounded-full shadow-lg border-2 border-white font-serif font-black text-xs text-white cursor-pointer" style="background-color: ${hall.pinColor}; box-shadow: 0 0 12px ${hall.pinColor};">
+            ${hall.lineage}
+          </div>
+        `;
+        const icon = L.divIcon({
+          html: pinHtml,
+          className: '',
+          iconSize: [32, 32],
+          iconAnchor: [16, 32],
+          popupAnchor: [0, -32]
+        });
+
+        const marker = L.marker([hall.lat, hall.lng], { icon: icon }).addTo(jiangLeafletMap);
+        
+        const popupHtml = `
+          <div class="p-3.5 min-w-[220px] max-w-[260px] font-sans">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold border ${hall.badgeClass}">${hall.lineage}字派・${hall.jiangType}</span>
+              <span class="text-[11px] text-stone-400">${hall.region}</span>
+            </div>
+            <h5 class="font-serif text-base font-bold text-amber-300 mt-1">${hall.name}</h5>
+            <p class="text-xs text-stone-400 mt-0.5">${hall.temple}</p>
+            <p class="text-xs text-stone-300 mt-1.5 flex items-start gap-1">
+              <span class="text-amber-400">📍</span>
+              <span>${hall.address}</span>
+            </p>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hall.address)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 underline">
+              開啟 Google 路線導航 ➔
+            </a>
+          </div>
+        `;
+        marker.bindPopup(popupHtml);
+
+        marker.on('click', () => {
+          selectJiangHall(hall.id, false);
+        });
+
+        jiangLeafletMarkers[hall.id] = marker;
+      });
+
+      renderHallButtons('all');
+
+      const lineageBtns = document.querySelectorAll('.lineage-filter-btn');
+      lineageBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lineage = btn.getAttribute('data-lineage');
+
+          lineageBtns.forEach(b => {
+            b.classList.remove('bg-gradient-to-r', 'from-amber-600', 'to-yellow-600', 'text-black', 'shadow-md');
+            b.classList.add('bg-brand-surfaceCard', 'border-brand-border', 'text-stone-300');
+          });
+          btn.classList.add('bg-gradient-to-r', 'from-amber-600', 'to-yellow-600', 'text-black', 'shadow-md');
+          btn.classList.remove('bg-brand-surfaceCard', 'border-brand-border', 'text-stone-300');
+
+          filterJiangHallsByLineage(lineage);
+        });
+      });
+
+      selectJiangHall('zhenyutang', false);
+    }
+
+    function renderHallButtons(lineageFilter) {
+      const container = document.getElementById('hallButtonsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const filtered = jiangHallsList.filter(h => lineageFilter === 'all' || h.lineage === lineageFilter);
+
+      filtered.forEach(hall => {
+        const btn = document.createElement('button');
+        btn.setAttribute('data-id', hall.id);
+        btn.className = 'hall-select-btn p-2.5 rounded-xl bg-black/40 border border-brand-border text-stone-300 text-xs font-serif font-bold text-left hover:border-brand-gold transition flex items-center justify-between gap-1';
+        btn.innerHTML = `
+          <span class="truncate">${hall.name}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded ${hall.tagClass} font-mono flex-shrink-0">${hall.lineage}系</span>
+        `;
+        btn.addEventListener('click', () => {
+          selectJiangHall(hall.id, true);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function filterJiangHallsByLineage(lineage) {
+      renderHallButtons(lineage);
+
+      const visibleMarkers = [];
+      let firstMatchId = null;
+
+      jiangHallsList.forEach(hall => {
+        const marker = jiangLeafletMarkers[hall.id];
+        if (!marker) return;
+
+        const isMatch = lineage === 'all' || hall.lineage === lineage;
+        if (isMatch) {
+          if (!jiangLeafletMap.hasLayer(marker)) {
+            marker.addTo(jiangLeafletMap);
+          }
+          visibleMarkers.push(marker);
+          if (!firstMatchId) firstMatchId = hall.id;
+        } else {
+          if (jiangLeafletMap.hasLayer(marker)) {
+            jiangLeafletMap.removeLayer(marker);
+          }
+        }
+      });
+
+      if (visibleMarkers.length > 0 && jiangLeafletMap) {
+        if (visibleMarkers.length === 1) {
+          const pos = visibleMarkers[0].getLatLng();
+          jiangLeafletMap.setView(pos, 15, { animate: true });
+        } else {
+          const group = L.featureGroup(visibleMarkers);
+          jiangLeafletMap.fitBounds(group.getBounds().pad(0.2), { animate: true });
+        }
+      }
+
+      if (firstMatchId) {
+        selectJiangHall(firstMatchId, false);
+      }
+    }
+
+    function selectJiangHall(hallId, flyToMap = true) {
+      const hall = jiangHallsList.find(h => h.id === hallId);
+      if (!hall) return;
+
+      const badgeEl = document.getElementById('cardLineageBadge');
+      badgeEl.textContent = `${hall.lineage}字派・${hall.jiangType}`;
+      badgeEl.className = `px-2.5 py-0.5 rounded text-xs font-bold border font-serif ${hall.badgeClass}`;
+
+      document.getElementById('cardRegionBadge').textContent = hall.region;
+      document.getElementById('cardHallName').textContent = hall.name;
+      document.getElementById('cardTemple').textContent = hall.temple;
+      document.getElementById('cardAddress').textContent = hall.address;
+      document.getElementById('cardLineage').textContent = `${hall.lineage}字派`;
+      document.getElementById('cardJiangType').textContent = hall.jiangType;
+      document.getElementById('cardHistoryDesc').textContent = hall.desc;
+
+      const navBtn = document.getElementById('cardGoogleNavBtn');
+      if (navBtn) {
+        navBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hall.address)}`;
+      }
+
+      document.querySelectorAll('.hall-select-btn').forEach(btn => {
+        if (btn.getAttribute('data-id') === hallId) {
+          btn.classList.add('border-brand-gold', 'text-brand-goldLight', 'bg-brand-gold/10');
+          btn.classList.remove('border-brand-border', 'text-stone-300', 'bg-black/40');
+        } else {
+          btn.classList.remove('border-brand-gold', 'text-brand-goldLight', 'bg-brand-gold/10');
+          btn.classList.add('border-brand-border', 'text-stone-300', 'bg-black/40');
+        }
+      });
+
+      const marker = jiangLeafletMarkers[hallId];
+      if (marker && jiangLeafletMap) {
+        if (flyToMap) {
+          jiangLeafletMap.setView([hall.lat, hall.lng], 16, { animate: true });
+        }
+        marker.openPopup();
+      }
+    }
+
+    function resetJiangMapBounds() {
+      const visibleMarkers = Object.values(jiangLeafletMarkers).filter(m => jiangLeafletMap && jiangLeafletMap.hasLayer(m));
+      if (visibleMarkers.length > 0 && jiangLeafletMap) {
+        const group = L.featureGroup(visibleMarkers);
+        jiangLeafletMap.fitBounds(group.getBounds().pad(0.15), { animate: true });
+      }
+    }
+
+    function focusChiayiCityCenter() {
+      if (jiangLeafletMap) {
+        jiangLeafletMap.setView([23.4792, 120.4515], 15, { animate: true });
+      }
+    }
+  </script>
+</body>
+</html>
